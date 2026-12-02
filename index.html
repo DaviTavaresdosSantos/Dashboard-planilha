@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio BI & Engenharia de Planilhas | Dashboard Financeiro Inteligente</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#06110B',
+            surface: '#0C2016',
+            elevated: '#123A26',
+            borderSubtle: '#1B4D33',
+            neonEmerald: '#2EE46B',
+            electricBlue: '#2D9CFF',
+            solarYellow: '#FFC93C',
+            turquoise: '#18C7B0',
+            royalPurple: '#9B7BFF',
+            mintMuted: '#5E8A72',
+            textPrimary: '#F2FBF5',
+            textSecondary: '#8FB8A0',
+          },
+          boxShadow: {
+            'neon': '0 0 25px -5px rgba(46, 228, 107, 0.25)',
+            'card': '0 10px 30px -10px rgba(0, 0, 0, 0.7)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="antialiased selection:bg-neonEmerald selection:text-obsidian">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-obsidian/85 border-b border-borderSubtle/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Mini Brand Emblem -->
+        <div class="w-9 h-9 rounded-xl bg-surface border border-borderSubtle flex items-center justify-center relative overflow-hidden">
+          <svg viewBox="0 0 200 200" class="w-8 h-8">
+            <defs>
+              <linearGradient id="miniMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="50%" stop-color="#A8B5C2"/>
+                <stop offset="100%" stop-color="#4B5563"/>
+              </linearGradient>
+            </defs>
+            <path d="M100,18 C148,14 185,48 182,98 C179,148 144,184 95,180 C46,176 16,142 20,94 C24,46 52,22 100,18 Z" fill="none" stroke="#00E5FF" stroke-width="5" opacity="0.9"/>
+            <path d="M104,14 C154,20 188,58 180,108 C172,158 134,188 86,180 C38,172 12,132 22,84 C32,36 54,8 104,14 Z" fill="none" stroke="#9B51E0" stroke-width="4" opacity="0.85"/>
+            <g transform="translate(100,100) scale(0.55)">
+              <path fill="url(#miniMetal)" d="M-14,-75 L14,-75 L18,-56 C25,-54 31,-51 37,-47 L54,-58 L73,-39 L62,-22 C66,-16 69,-10 71,-3 L90,1 L90,29 L71,33 C69,40 66,46 62,52 L73,69 L54,88 L37,77 C31,81 25,84 18,86 L14,105 L-14,105 L-18,86 C-25,84 -31,81 -37,77 L-54,88 L-73,69 L-62,52 C-66,46 -69,40 -71,33 L-90,29 L-90,1 L-71,-3 C-69,-10 -66,-16 -62,-22 L-73,-39 L-54,-58 L-37,-47 C-31,-51 -25,-54 -18,-56 Z M0,-22 C-20,-22 -37,-5 -37,15 C-37,35 -20,52 0,52 C20,52 37,35 37,15 C37,-5 20,-22 0,-22 Z" transform="translate(0,-15)"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-sm sm:text-base tracking-tight text-textPrimary block leading-none">DATA &amp; BI ENGINEERING</span>
+          <span class="text-[11px] text-neonEmerald font-medium tracking-wider uppercase">Case Study • Excel &amp; Power BI</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-textSecondary">
+        <a href="#dashboard-interativo" class="hover:text-neonEmerald transition-colors">Dashboard Interativo</a>
+        <a href="#arquitetura" class="hover:text-neonEmerald transition-colors">Arquitetura (6 Abas)</a>
+        <a href="#desafio-12-meses" class="hover:text-neonEmerald transition-colors">Desafio 12 Meses</a>
+        <a href="#diferenciais" class="hover:text-neonEmerald transition-colors">Engenharia &amp; Fórmulas</a>
+      </nav>
+
+      <a href="#contato" class="px-4 py-2 rounded-xl bg-neonEmerald/15 hover:bg-neonEmerald text-neonEmerald hover:text-obsidian border border-neonEmerald/40 font-semibold text-xs sm:text-sm transition-all duration-200">
+        Solicitar Projeto
+      </a>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION DE ALTO IMPACTO -->
+  <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 hero-glow grid-pattern border-b border-borderSubtle/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Hero Left Content -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-neonEmerald/30 shadow-neon">
+            <span class="w-2 h-2 rounded-full bg-neonEmerald animate-pulse"></span>
+            <span class="text-xs font-bold tracking-wider uppercase text-neonEmerald">
+              PORTFÓLIO DE BUSINESS INTELLIGENCE &amp; EXCEL AVANÇADO
+            </span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.12] tracking-tight text-textPrimary">
+            Dashboard Financeiro Inteligente — <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonEmerald via-turquoise to-electricBlue">Desafio 12 Meses</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-textSecondary leading-relaxed max-w-2xl">
+            Uma solução completa de inteligência financeira construída com <strong class="text-textPrimary font-semibold">6 abas interconectadas</strong>, motor analítico de desempate dinâmico, KPIs executivos em tempo real, filtros por intervalo mensal e design <span class="text-neonEmerald font-medium">Dark Mode inspirado em Power BI</span> nativamente no Excel.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="#dashboard-interativo" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-neonEmerald hover:bg-[#25cf5e] text-obsidian font-bold text-sm sm:text-base shadow-neon transition-all duration-200 transform hover:-translate-y-0.5">
+              <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+              Explorar Dashboard Interativo
+            </a>
+            <a href="#arquitetura" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-surface hover:bg-elevated text-textPrimary border border-borderSubtle hover:border-neonEmerald/50 font-semibold text-sm sm:text-base transition-all duration-200">
+              <i data-lucide="layers" class="w-5 h-5 text-neonEmerald"></i>
+              Ver Arquitetura da Planilha
+            </a>
+          </div>
+
+          <!-- Quick Proof Strip -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-borderSubtle/60 max-w-xl">
+            <div>
+              <p class="text-2xl sm:text-3xl font-display font-extrabold text-textPrimary">6 Abas</p>
+              <p class="text-xs text-textSecondary mt-0.5">Modelagem em Camadas</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-display font-extrabold text-neonEmerald">+231%</p>
+              <p class="text-xs text-textSecondary mt-0.5">Média sobre Meta de Economia</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-display font-extrabold text-electricBlue">100%</p>
+              <p class="text-xs text-textSecondary mt-0.5">Fórmulas Dinâmicas Sem VBA</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right: Emblema de Engrenagem Metálica & Anéis Neon (Fiel à imagem anexada) -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
+          <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+            <!-- Soft Radial Backdrop -->
+            <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-[#00E5FF]/15 via-[#9B51E0]/15 to-neonEmerald/15 blur-2xl"></div>
+            
+            <!-- SVG Customizado Fiel à Imagem da Engrenagem com Anéis Ciano & Roxo -->
+            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_18px_28px_rgba(0,0,0,0.85)]" aria-label="Emblema de Engenharia e Automação de Dados">
+              <defs>
+                <!-- Metallic Chrome Gradient -->
+                <linearGradient id="chromeOuter" x1="15%" y1="10%" x2="85%" y2="90%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="22%" stop-color="#D7DFE7"/>
+                  <stop offset="48%" stop-color="#7B8794"/>
+                  <stop offset="72%" stop-color="#E4E9EF"/>
+                  <stop offset="100%" stop-color="#4B5563"/>
+                </linearGradient>
+                <linearGradient id="chromeInner" x1="85%" y1="15%" x2="15%" y2="85%">
+                  <stop offset="0%" stop-color="#475569"/>
+                  <stop offset="35%" stop-color="#F1F5F9"/>
+                  <stop offset="65%" stop-color="#64748B"/>
+                  <stop offset="100%" stop-color="#CBD5E1"/>
+                </linearGradient>
+                <radialGradient id="bearingShadow" cx="50%" cy="50%" r="50%">
+                  <stop offset="60%" stop-color="#06110B" stop-opacity="0"/>
+                  <stop offset="92%" stop-color="#06110B" stop-opacity="0.7"/>
+                  <stop offset="100%" stop-color="#06110B" stop-opacity="0.9"/>
+                </radialGradient>
+                <linearGradient id="cyanToPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00E5FF"/>
+                  <stop offset="55%" stop-color="#3B82F6"/>
+                  <stop offset="100%" stop-color="#9B51E0"/>
+                </linearGradient>
+                <linearGradient id="purpleToCyan" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#9B51E0"/>
+                  <stop offset="50%" stop-color="#A855F7"/>
+                  <stop offset="100%" stop-color="#00E5FF"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Organic Neon Ring 1 (Purple/Violet) -->
+              <g class="animate-ring-purple">
+                <path d="M102,12 C154,10 192,46 188,99 C184,152 146,188 94,184 C42,180 10,142 15,90 C20,38 50,14 102,12 Z"
+                      fill="none" stroke="url(#purpleToCyan)" stroke-width="2.4" opacity="0.9"/>
+              </g>
+
+              <!-- Organic Neon Ring 2 (Electric Cyan) -->
+              <g class="animate-ring-cyan">
+                <path d="M96,17 C148,22 184,56 179,106 C174,156 136,190 88,182 C40,174 12,136 18,86 C24,36 44,12 96,17 Z"
+                      fill="none" stroke="url(#cyanToPurple)" stroke-width="2.8" opacity="0.95"/>
+              </g>
+
+              <!-- Subtle Dark Framing Circle -->
+              <circle cx="100" cy="100" r="61" fill="#0C2016" fill-opacity="0.55" stroke="#1B4D33" stroke-width="1.5"/>
+
+              <!-- Precision 12-Tooth Metallic Gear -->
+              <g class="animate-gear">
+                <!-- Gear Teeth & Body -->
+                <path fill="url(#chromeOuter)" stroke="#334155" stroke-width="1"
+                  d="M93,43 L107,43 L110,55 C114,56 118,58 122,60 L132,53 L142,63 L135,73 C137,77 139,81 140,85 L152,88 L152,102 L140,105 C139,109 137,113 135,117 L142,127 L132,137 L122,130 C118,132 114,134 110,135 L107,147 L93,147 L90,135 C86,134 82,132 78,130 L68,137 L58,127 L65,117 C63,113 61,109 60,105 L48,102 L48,88 L60,85 C61,81 63,77 65,73 L58,63 L68,53 L78,60 C82,58 86,56 90,55 Z"
+                  transform="translate(0, 5)"/>
+                
+                <!-- Metallic Bearing Rings -->
+                <circle cx="100" cy="100" r="33" fill="url(#chromeInner)" stroke="#475569" stroke-width="1.2"/>
+                <circle cx="100" cy="100" r="26" fill="url(#chromeOuter)" stroke="#1E293B" stroke-width="1.5"/>
+                <circle cx="100" cy="100" r="25" fill="url(#bearingShadow)"/>
+                <!-- Center Shaft Hole -->
+                <circle cx="100" cy="100" r="16" fill="#06110B" stroke="#94A3B8" stroke-width="2"/>
+              </g>
+            </svg>
+
+            <!-- Floating Spec Badges -->
+            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-1.5 rounded-full bg-surface/95 border border-borderSubtle shadow-card flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#00E5FF]"></span>
+              <span class="text-xs font-semibold text-textPrimary">Motor Analítico Automatizado • 2027</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DEMONSTRAÇÃO INTERATIVA REAL COM OS DADOS DA PLANILHA -->
+  <section id="dashboard-interativo" class="py-16 lg:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="inline-flex items-center gap-2 text-neonEmerald text-xs font-bold uppercase tracking-widest mb-2">
+            <i data-lucide="cpu" class="w-4 h-4"></i>
+            Simulador Interativo em Tempo Real
+          </div>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-textPrimary">
+            Controle Financeiro Inteligente — <span class="text-neonEmerald">Ano Base 2027</span>
+          </h2>
+          <p class="text-textSecondary text-sm sm:text-base mt-2 max-w-2xl">
+            Altere o <strong class="text-textPrimary">Mês Inicial</strong> e o <strong class="text-textPrimary">Mês Final</strong> abaixo para experimentar o recálculo dinâmico idêntico à aba <code class="px-1.5 py-0.5 rounded bg-elevated text-neonEmerald text-xs">DASHBOARD</code> &amp; <code class="px-1.5 py-0.5 rounded bg-elevated text-neonEmerald text-xs">CÁLCULOS</code> (Saldo Inicial configurado: <strong class="text-textPrimary">R$ 2.500,00</strong>).
+          </p>
+        </div>
+
+        <!-- Interactive Period Selector Box (Power BI Slicer Style) -->
+        <div class="bg-surface border border-borderSubtle rounded-2xl p-4 shadow-card flex flex-wrap sm:flex-nowrap items-center gap-4">
+          <div class="w-full sm:w-auto">
+            <label for="startMonth" class="block text-[11px] font-bold uppercase tracking-wider text-textSecondary mb-1">
+              Mês Inicial
+            </label>
+            <select id="startMonth" class="w-full sm:w-40 bg-obsidian border border-borderSubtle hover:border-neonEmerald focus:border-neonEmerald focus:outline-none text-textPrimary text-sm font-semibold rounded-xl px-3.5 py-2.5 transition-colors cursor-pointer">
+            </select>
+          </div>
+
+          <div class="hidden sm:flex items-center justify-center pt-5 text-neonEmerald">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+
+          <div class="w-full sm:w-auto">
+            <label for="endMonth" class="block text-[11px] font-bold uppercase tracking-wider text-textSecondary mb-1">
+              Mês Final
+            </label>
+            <select id="endMonth" class="w-full sm:w-40 bg-obsidian border border-borderSubtle hover:border-neonEmerald focus:border-neonEmerald focus:outline-none text-textPrimary text-sm font-semibold rounded-xl px-3.5 py-2.5 transition-colors cursor-pointer">
+            </select>
+          </div>
+
+          <div class="w-full sm:w-auto pt-0 sm:pt-5">
+            <button id="resetPeriodBtn" type="button" class="w-full sm:w-auto px-3.5 py-2.5 rounded-xl bg-elevated hover:bg-neonEmerald/20 text-neonEmerald border border-neonEmerald/30 text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5" title="Restaurar Ano Completo (Jan a Dez)">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              Ano Todo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulated Power BI Canvas Container -->
+      <div class="bg-surface/90 border border-borderSubtle rounded-3xl p-4 sm:p-6 lg:p-8 shadow-card space-y-6">
+        
+        <!-- Top Status Bar inside Dashboard -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-borderSubtle/70">
+          <div class="flex items-center gap-3">
+            <div class="w-2.5 h-8 rounded-full bg-neonEmerald"></div>
+            <div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-textPrimary">VISÃO EXECUTIVA FINANCEIRA</h3>
+              <p id="periodSubtitle" class="text-xs text-textSecondary">Período filtrado: Janeiro a Dezembro de 2027 (12 meses)</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="px-3 py-1 rounded-lg bg-obsidian border border-borderSubtle text-textSecondary">
+              Saldo Inicial: <strong class="text-textPrimary">R$ 2.500,00</strong>
+            </span>
+            <span class="px-3 py-1 rounded-lg bg-neonEmerald/15 border border-neonEmerald/30 text-neonEmerald font-semibold">
+              Meta Economia: R$ 1.000/mês
+            </span>
+          </div>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+          
+          <!-- KPI 1: Receitas Realizadas -->
+          <div class="bg-obsidian/90 border border-borderSubtle hover:border-neonEmerald/60 rounded-2xl p-5 transition-all duration-200 relative overflow-hidden group">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-textSecondary">Receitas Realizadas</span>
+              <div class="w-9 h-9 rounded-xl bg-neonEmerald/15 text-neonEmerald flex items-center justify-center">
+                <i data-lucide="trending-up" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div id="kpiReceitas" class="font-display font-extrabold text-2xl sm:text-[1.7rem] text-textPrimary tracking-tight">
+              R$ 80.500,00
+            </div>
+            <div class="mt-3 flex items-center gap-2 text-xs">
+              <span id="kpiReceitasBadge" class="px-2 py-0.5 rounded-md bg-neonEmerald/15 text-neonEmerald font-bold">
+                +4,17%
+              </span>
+              <span id="kpiReceitasNote" class="text-textSecondary">Dez vs Nov (último mês)</span>
+            </div>
+          </div>
+
+          <!-- KPI 2: Despesas Realizadas -->
+          <div class="bg-obsidian/90 border border-borderSubtle hover:border-electricBlue/60 rounded-2xl p-5 transition-all duration-200 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-textSecondary">Despesas Realizadas</span>
+              <div class="w-9 h-9 rounded-xl bg-electricBlue/15 text-electricBlue flex items-center justify-center">
+                <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div id="kpiDespesas" class="font-display font-extrabold text-2xl sm:text-[1.7rem] text-textPrimary tracking-tight">
+              R$ 52.785,00
+            </div>
+            <div class="mt-3 flex items-center gap-2 text-xs">
+              <span id="kpiDespesasBadge" class="px-2 py-0.5 rounded-md bg-electricBlue/15 text-electricBlue font-bold">
+                +5,32%
+              </span>
+              <span id="kpiDespesasNote" class="text-textSecondary">Dez vs Nov (último mês)</span>
+            </div>
+          </div>
+
+          <!-- KPI 3: Saldo Acumulado -->
+          <div class="bg-gradient-to-br from-elevated to-obsidian border border-neonEmerald/40 rounded-2xl p-5 transition-all duration-200 shadow-neon">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-neonEmerald">Saldo Acumulado</span>
+              <div class="w-9 h-9 rounded-xl bg-neonEmerald text-obsidian flex items-center justify-center">
+                <i data-lucide="wallet" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div id="kpiSaldo" class="font-display font-extrabold text-2xl sm:text-[1.7rem] text-neonEmerald tracking-tight">
+              R$ 30.215,00
+            </div>
+            <div class="mt-3 flex items-center gap-2 text-xs">
+              <span id="kpiSaldoBadge" class="px-2 py-0.5 rounded-md bg-neonEmerald/20 text-neonEmerald font-bold">
+                +8,83%
+              </span>
+              <span id="kpiSaldoNote" class="text-textSecondary">Dez vs Nov (+R$ 27.715 no ano)</span>
+            </div>
+          </div>
+
+          <!-- KPI 4: Faturas Planejadas em Aberto -->
+          <div class="bg-obsidian/90 border border-borderSubtle hover:border-solarYellow/60 rounded-2xl p-5 transition-all duration-200">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-textSecondary">Faturas Planejadas</span>
+              <div class="w-9 h-9 rounded-xl bg-solarYellow/15 text-solarYellow flex items-center justify-center">
+                <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div id="kpiFaturas" class="font-display font-extrabold text-2xl sm:text-[1.7rem] text-textPrimary tracking-tight">
+              R$ 24.340,00
+            </div>
+            <div class="mt-3 flex items-center gap-2 text-xs">
+              <span id="kpiFaturasBadge" class="px-2 py-0.5 rounded-md bg-solarYellow/15 text-solarYellow font-bold">
+                52 planejadas
+              </span>
+              <span class="text-neonEmerald font-medium">• 0 atrasadas</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Charts Grid: Row 1 (Receitas vs Despesas + Distribuição das Despesas) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          
+          <!-- Chart 1: Receitas x Despesas por Mês (7 cols) -->
+          <div class="lg:col-span-7 bg-obsidian/90 border border-borderSubtle rounded-2xl p-5 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h4 class="font-display font-bold text-base text-textPrimary">Receitas × Despesas por Mês</h4>
+                <p class="text-xs text-textSecondary">Comparativo mensal realizado (Verde Esmeralda vs Azul Elétrico)</p>
+              </div>
+              <div class="flex items-center gap-4 text-xs">
+                <span class="flex items-center gap-1.5 text-textSecondary">
+                  <span class="w-3 h-3 rounded-sm bg-neonEmerald inline-block"></span> Receitas
+                </span>
+                <span class="flex items-center gap-1.5 text-textSecondary">
+                  <span class="w-3 h-3 rounded-sm bg-electricBlue inline-block"></span> Despesas
+                </span>
+              </div>
+            </div>
+            <div class="relative w-full h-72 sm:h-80">
+              <canvas id="barReceitasDespesasChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 2: Distribuição das Despesas (5 cols) -->
+          <div class="lg:col-span-5 bg-obsidian/90 border border-borderSubtle rounded-2xl p-5 flex flex-col">
+            <div class="mb-4">
+              <h4 class="font-display font-bold text-base text-textPrimary">Distribuição das Despesas</h4>
+              <p class="text-xs text-textSecondary">Participação percentual por grupo de gasto no período</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-4 my-auto">
+              <div class="sm:col-span-6 relative h-56 flex items-center justify-center">
+                <canvas id="donutDespesasChart"></canvas>
+              </div>
+              <div id="donutLegendContainer" class="sm:col-span-6 space-y-2 text-xs">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Charts Grid: Row 2 (Top 6 Categorias + Evolução do Saldo Acumulado) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          
+          <!-- Chart 3: Top 6 Categorias (5 cols) -->
+          <div class="lg:col-span-5 bg-obsidian/90 border border-borderSubtle rounded-2xl p-5 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h4 class="font-display font-bold text-base text-textPrimary">Top 6 Categorias de Despesa</h4>
+                <p class="text-xs text-textSecondary">Ranking dinâmico com chave de desempate</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-elevated text-neonEmerald text-[11px] font-bold">RANKING</span>
+            </div>
+            <div class="relative w-full h-64 sm:h-72">
+              <canvas id="horizontalTop6Chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 4: Evolução do Saldo Acumulado (7 cols) -->
+          <div class="lg:col-span-7 bg-obsidian/90 border border-borderSubtle rounded-2xl p-5 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h4 class="font-display font-bold text-base text-textPrimary">Evolução do Saldo Acumulado</h4>
+                <p class="text-xs text-textSecondary">Crescimento patrimonial contínuo partindo de R$ 2.500,00</p>
+              </div>
+              <span id="saldoGrowthTag" class="px-3 py-1 rounded-full bg-neonEmerald/15 border border-neonEmerald/30 text-neonEmerald text-xs font-bold">
+                +1.108,6% sobre Saldo Inicial
+              </span>
+            </div>
+            <div class="relative w-full h-64 sm:h-72">
+              <canvas id="areaSaldoChart"></canvas>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ARQUITETURA DO PROJETO (AS 6 ABAS DA SOLUÇÃO) -->
+  <section id="arquitetura" class="py-16 lg:py-24 bg-surface/40 border-y border-borderSubtle/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-neonEmerald">Engenharia de Dados &amp; Modelagem</span>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-textPrimary mt-2">z
+          Arquitetura Modular em <span class="text-neonEmerald">6 Abas Interconectadas</span>
+        </h2>
+        <p class="text-textSecondary text-sm sm:text-base mt-3">
+          Projetada seguindo boas práticas de Business Intelligence: separação clara entre entrada transacional, parametrização, motor de cálculo oculto e camada executiva de visualização.
+        </p>
+      </div>
+
+      <!-- Interactive Tabs Navigation -->
+      <div class="flex flex-wrap justify-center gap-2.5 mb-8" role="tablist">
+        <button onclick="selectTab('dashboard')" id="tab-btn-dashboard" class="arch-tab-btn px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all bg-neonEmerald text-obsidian shadow-neon flex items-center gap-2">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          1. DASHBOARD
+        </button>
+        <button onclick="selectTab('lancamentos')" id="tab-btn-lancamentos" class="arch-tab-btn px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all bg-surface text-textSecondary hover:text-textPrimary border border-borderSubtle flex items-center gap-2">
+          <i data-lucide="list-plus" class="w-4 h-4"></i>
+          2. LANÇAMENTOS
+        </button>
+        <button onclick="selectTab('faturas')" id="tab-btn-faturas" class="arch-tab-btn px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all bg-surface text-textSecondary hover:text-textPrimary border border-borderSubtle flex items-center gap-2">
+          <i data-lucide="receipt" class="w-4 h-4"></i>
+          3. FATURAS PLANEJADAS
+        </button>
+        <button onclick="selectTab('desafio')" id="tab-btn-desafio" class="arch-tab-btn px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all bg-surface text-textSecondary hover:text-textPrimary border border-borderSubtle flex items-center gap-2">
+          <i data-lucide="trophy" class="w-4 h-4"></i>
+          4. DESAFIO 12 MESES
+        </button>
+        <button onclick="selectTab('configuracoes')" id="tab-btn-configuracoes" class="arch-tab-btn px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all bg-surface text-textSecondary hover:text-textPrimary border border-borderSubtle flex items-center gap-2">
+          <i data-lucide="sliders" class="w-4 h-4"></i>
+          5. CONFIGURAÇÕES
+        </button>
+        <button onclick="selectTab('calculos')" id="tab-btn-calculos" class="arch-tab-btn px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all bg-surface text-textSecondary hover:text-textPrimary border border-borderSubtle flex items-center gap-2">
+          <i data-lucide="cpu" class="w-4 h-4"></i>
+          6. CÁLCULOS
+        </button>
+      </div>
+
+      <!-- Tab Content Panel -->
+      <div id="archTabContent" class="bg-obsidian border border-borderSubtle rounded-3xl p-6 sm:p-8 lg:p-10 shadow-card">
+        <!-- Populated dynamically by selectTab() -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. TABELA ANALÍTICA DO DESAFIO 12 MESES (2027) -->
+  <section id="desafio-12-meses" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-turquoise">Auditoria dos Dados Reais • Aba Desafio 12 Meses</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-textPrimary mt-1">
+            Performance Mensal &amp; Superação de Metas (2027)
+          </h2>
+          <p class="text-textSecondary text-sm mt-1">
+            Comparativo entre Renda Prevista (R$ 6.500/mês), Meta de Economia (R$ 1.000/mês) e resultados realizados ao longo dos 12 meses.
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-elevated border border-neonEmerald/30 text-xs font-bold text-neonEmerald">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          12 de 12 Meses Acima da Meta de Economia
+        </div>
+      </div>
+
+      <div class="bg-surface border border-borderSubtle rounded-2xl overflow-hidden shadow-card">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-elevated/80 border-b border-borderSubtle text-[11px] font-bold uppercase tracking-wider text-textSecondary">
+                <th class="py-3.5 px-4">Mês (2027)</th>
+                <th class="py-3.5 px-4 text-right">Receita Realizada</th>
+                <th class="py-3.5 px-4 text-right">Despesa Realizada</th>
+                <th class="py-3.5 px-4 text-right">Saldo do Mês</th>
+                <th class="py-3.5 px-4 text-right">Saldo Acumulado</th>
+                <th class="py-3.5 px-4 text-center">% Meta Economia (R$ 1k)</th>
+              </tr>
+            </thead>
+            <tbody id="monthlyTableBody" class="divide-y divide-borderSubtle/50 text-sm">
+              <!-- Populated by JS -->
+            </tbody>
+            <tfoot>
+              <tr class="bg-obsidian font-display font-bold text-sm border-t-2 border-neonEmerald/40">
+                <td class="py-4 px-4 text-neonEmerald">TOTAL / FECHAMENTO 2027</td>
+                <td class="py-4 px-4 text-right text-textPrimary">R$ 80.500,00</td>
+                <td class="py-4 px-4 text-right text-electricBlue">R$ 52.785,00</td>
+                <td class="py-4 px-4 text-right text-neonEmerald">R$ 27.715,00</td>
+                <td class="py-4 px-4 text-right text-neonEmerald">R$ 30.215,00</td>
+                <td class="py-4 px-4 text-center">
+                  <span class="px-2.5 py-1 rounded-full bg-neonEmerald text-obsidian text-xs font-extrabold">231,0% Média</span>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. DESTAQUES TÉCNICOS & DIFERENCIAIS DE ENGENHARIA (CASE STUDY) -->
+  <section id="diferenciais" class="py-16 lg:py-24 bg-surface/40 border-t border-borderSubtle/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-royalPurple">Bastidores da Engenharia</span>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-textPrimary mt-2">
+          Diferenciais Técnicos que Elevam o Excel ao Nível <span class="text-neonEmerald">Power BI</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Card 1 -->
+        <div class="bg-obsidian border border-borderSubtle hover:border-neonEmerald/50 rounded-2xl p-6 sm:p-7 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-neonEmerald/15 border border-neonEmerald/30 text-neonEmerald flex items-center justify-center mb-5">
+              <i data-lucide="palette" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-textPrimary mb-3">
+              Design UI/UX Dark Emerald Estilo Power BI
+            </h3>
+            <p class="text-textSecondary text-sm leading-relaxed">
+              Remoção de linhas de grade padrão, construção de cartões elevados com hierarquia visual clara, menu lateral estilizado e paleta de alto contraste (#06110B + #2EE46B) para reduzir fadiga visual em análises executivas.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-borderSubtle/60 flex items-center gap-2 text-xs font-semibold text-neonEmerald">
+            <span>• Experiência App-Like nativa</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-obsidian border border-borderSubtle hover:border-electricBlue/50 rounded-2xl p-6 sm:p-7 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-electricBlue/15 border border-electricBlue/30 text-electricBlue flex items-center justify-center mb-5">
+              <i data-lucide="git-merge" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-textPrimary mb-3">
+              Lógica de Desempate Numérico no Ranking
+            </h3>
+            <p class="text-textSecondary text-sm leading-relaxed">
+              No motor da aba <code class="text-electricBlue">CÁLCULOS</code>, cada categoria recebe uma fração decimal infinitesimal baseada no índice da linha (<code class="text-textPrimary">Valor - LIN()/1000000</code>), eliminando erros de duplicidade no gráfico Top 6 Categorias quando dois gastos possuem valores idênticos.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-borderSubtle/60 flex items-center gap-2 text-xs font-semibold text-electricBlue">
+            <span>• Zero erros #N/D ou repetição</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-obsidian border border-borderSubtle hover:border-royalPurple/50 rounded-2xl p-6 sm:p-7 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-royalPurple/15 border border-royalPurple/30 text-royalPurple flex items-center justify-center mb-5">
+              <i data-lucide="database" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-textPrimary mb-3">
+              Separação Rigorosa em 4 Camadas
+            </h3>
+            <p class="text-textSecondary text-sm leading-relaxed">
+              Arquitetura desacoplada: <strong>Camada de Dados</strong> (Lançamentos e Faturas), <strong>Camada de Parâmetros</strong> (Configurações), <strong>Motor Analítico</strong> (Cálculos com flags booleanas de período) e <strong>Camada Visual</strong> (Dashboard). Manutenção simples e escalável.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-borderSubtle/60 flex items-center gap-2 text-xs font-semibold text-royalPurple">
+            <span>• Escalável para múltiplos anos</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CALL-TO-ACTION FINAL -->
+  <section id="contato" class="py-16 lg:py-24 relative overflow-hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative rounded-3xl bg-gradient-to-br from-elevated via-surface to-obsidian border border-neonEmerald/40 p-8 sm:p-12 lg:p-14 text-center shadow-neon overflow-hidden">
+        
+        <!-- Decorative Corner Glow -->
+        <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-neonEmerald/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-electricBlue/15 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-2xl mx-auto space-y-6">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-obsidian/80 border border-neonEmerald/30 text-neonEmerald text-xs font-bold uppercase tracking-wider">
+            Consultoria &amp; Desenvolvimento Sob Medida
+          </span>
+          
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-textPrimary leading-tight">
+            Quer transformar suas planilhas em <span class="text-neonEmerald">Dashboards Executivos</span> de alta performance?
+          </h2>
+          
+          <p class="text-textSecondary text-sm sm:text-base leading-relaxed">
+            Desenvolvo soluções personalizadas em <strong>Excel Avançado</strong> e <strong>Power BI</strong> para controle financeiro, comercial, estoque e KPIs gerenciais com visual moderno e automação inteligente.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+            <a href="https://wa.me/5569992955933?text=Ol%C3%A1!%20Tenho%20interesse%20em%20solicitar%20um%20or%C3%A7amento%20para%20um%20dashboard."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="w-full sm:w-auto px-7 py-4 rounded-xl bg-neonEmerald hover:bg-[#25cf5e] text-obsidian font-display font-extrabold text-sm sm:text-base shadow-neon transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 cursor-pointer">
+              <i data-lucide="send" class="w-5 h-5"></i>
+              Solicitar Orçamento de Dashboard
+            </a>
+            <button onclick="copyProjectSummary()" class="w-full sm:w-auto px-6 py-4 rounded-xl bg-obsidian/90 hover:bg-obsidian text-textPrimary border border-borderSubtle hover:border-neonEmerald/50 font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+              <i data-lucide="copy" class="w-4 h-4 text-neonEmerald"></i>
+              <span id="copyBtnText">Copiar Resumo do Case</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-borderSubtle/60 py-8 bg-obsidian text-center text-xs text-textSecondary">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2027 Portfólio de Business Intelligence &amp; Engenharia de Planilhas. Todos os direitos reservados.</p>
+      <p class="text-mintMuted">Baseado na arquitetura <span class="text-textPrimary font-medium">Desafio_Controle_Financeiro_Dashboard_PowerBI.xlsx</span></p>
+    </div>
+  </footer>
+
+  <!-- Modal de contato (sem alert/confirm) -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-surface border border-borderSubtle rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative my-auto">
+      <button type="button" onclick="closeContactModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-obsidian border border-borderSubtle text-textSecondary hover:text-textPrimary flex items-center justify-center cursor-pointer" aria-label="Fechar janela">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-neonEmerald/15 text-neonEmerald flex items-center justify-center">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-lg text-textPrimary">Adquirir a Planilha</h3>
+          <p class="text-xs text-textSecondary">Destino: <span class="text-neonEmerald font-medium">vendasassertivas17@gmail.com</span></p>
+        </div>
+      </div>
+
+
+  
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-elevated border border-neonEmerald text-textPrimary text-xs font-semibold shadow-neon">
+    <i data-lucide="check-circle" class="w-4 h-4 text-neonEmerald"></i>
+    <span id="toastText">Resumo copiado para a área de transferência!</span>
+  </div>
+
+  <script src="main.js"></script>
+  <!-- Sobrescreve somente o envio do formulário para usar Web3Forms -->
+  <script src="web3forms-integration.js"></script>
+</body>
+</html>
